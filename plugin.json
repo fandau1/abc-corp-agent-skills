@@ -1,0 +1,8 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "abc-corp-coding",
+  "version": "1.4.0",
+  "description": "ABC Corp corporate coding standards: a language-agnostic core baseline, a React front-end standards skill (Vite, TypeScript, Biome, TanStack Query, TanStack Router, Axios, MUI, Jest), and a C# API standards family (.NET 8, Minimal APIs, EF Core, PostgreSQL, xUnit) split into focused sub-skills, each with deep-dive references.",
+  "license": "Proprietary",
+  "keywords": ["abc-corp", "coding-standards", "core", "react", "vite", "mui", "tanstack", "csharp", "dotnet", "api", "enterprise"]
+}
