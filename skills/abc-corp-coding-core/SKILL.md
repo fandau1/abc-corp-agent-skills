@@ -4,7 +4,7 @@ description: ABC Corp's enterprise, language-agnostic engineering baseline for a
 license: Proprietary
 metadata:
   author: ABC Corp Platform Engineering
-  version: "1.0.0"
+  version: "1.0.1"
   owner: platform-engineering@abc-corp.example
 ---
 
@@ -58,6 +58,9 @@ These rules have no exceptions. Violations block merge and are escalated.
 - **Never rewrite shared history.** Never force-push `main`, `release/*`, or shared branches.
 - **Trunk-based flow:** short-lived branches merged frequently; squash-merge to `main`.
 - **Signed commits** and branch protection are required on protected branches.
+- **Agents and automation:** never commit, push, or open a pull request unless the user
+  explicitly asks. Leave changes in the working tree and report what changed so a human can
+  review and commit.
 
 ## 3. Code quality
 

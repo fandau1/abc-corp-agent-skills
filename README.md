@@ -18,9 +18,15 @@ npx skills add fandau1/abc-corp-agent-skills --skill abc-corp-coding-react
 
 # Install the whole C# API family
 npx skills add fandau1/abc-corp-agent-skills --skill 'abc-corp-coding-csharp-api*'
+
+# Choose the agent style: GitHub Copilot
+npx skills add fandau1/abc-corp-agent-skills --all -a github-copilot
+
+# ...or Cursor
+npx skills add fandau1/abc-corp-agent-skills --all -a cursor
 ```
 
-Preview first with `--list`. Add `-g` to install user-wide (default is project scope). For other agents, pass `-a <agent>` (e.g. `-a github-copilot`).
+Preview first with `--list`. Add `-g` to install user-wide (default is project scope). Pick a different agent with `-a <agent>`; if you omit it, the CLI auto-detects installed agents. Update later with `npx skills update`.
 
 **VS Code:** open **Chat: Open Customizations** and install the plugin from this repository (or a local folder) — all skills come in one step.
 
