@@ -50,4 +50,35 @@ Preview first with `--list`. Add `-g` to install user-wide (default is project s
 
 The C# API skills live under `skills/abc-corp-coding-csharp-api/` (a category folder with no `SKILL.md` of its own, so all 7 sub-skills are discovered).
 
-_Last updated: 2026-12-17._
+## Update
+
+When skills are installed with the skills CLI, the CLI records them in `skills-lock.json`
+(which source commit they came from + a content hash). To pick up newer changes from this repo:
+
+```bash
+# 1. Check: is there a newer version? (read-only, changes nothing)
+npx skills check
+
+# 2. Update: download the newer version
+npx skills update
+```
+
+Simple rules:
+
+- **`check`** only reports. It exits with code `1` if updates (or local changes) are found — handy
+  as a CI check.
+- **`update`** fetches the newer version. By default it asks for the scope.
+  - `npx skills update -p` → update project skills only
+  - `npx skills update -g` → update global skills only
+  - `npx skills update -y` → skip the prompt
+
+Notes:
+
+- Updates work for skills installed from a **Git source** (the lock stores the commit). Skills
+  installed from a local folder have no upstream to update from.
+- Local edits to an installed skill are detected as *local changes* and are not silently
+  overwritten.
+- Editing the skills in **this** repo is the change itself — commit and push, then consumers run
+  `npx skills check` / `npx skills update`.
+- To restore the exact versions recorded in `skills-lock.json` (teammates, CI), run
+  `npx skills install`.
