@@ -82,3 +82,28 @@ Notes:
   `npx skills check` / `npx skills update`.
 - To restore the exact versions recorded in `skills-lock.json` (teammates, CI), run
   `npx skills install`.
+
+## Sharing via GitLab (SSH)
+
+The CLI shells out to `git`, so your normal GitLab SSH setup (`ssh-agent`, `~/.ssh/config` aliases,
+deploy keys) works as-is — if `git clone git@gitlab.example.com:group/repo.git` works,
+`npx skills` works.
+
+Use the SSH URL as the source (self-hosted GitLab has no shorthand; a bare HTTPS URL without `.git`
+may be mistaken for a well-known endpoint):
+
+```bash
+npx skills add git@gitlab.example.com:platform/abc-corp-agent-skills.git \
+  --skill 'abc-corp-coding-csharp-api*' -a github-copilot -y
+```
+
+Commit `skills-lock.json` (and `.agents/skills/`, unless installed with `--gitignore`). Teammates
+restore with `npx skills install`; update with `npx skills update -p -y` (add `--prune` for skills
+deleted upstream, `--discover` for new ones). Pin a tag with `#v1.4.0`.
+
+- Never put tokens in the URL (`https://oauth2:<token>@gitlab...`) — it is stored in
+  `skills-lock.json`. Use SSH, or a read-only deploy key in CI with
+  `npx skills install --frozen-lockfile`.
+- Non-GitHub sources may include source/skill names in telemetry; set `DISABLE_TELEMETRY=1` to opt out.
+- On Windows, pass `--copy` if symlink creation fails.
+- Migrating from GitHub: old locks keep the GitHub `source`; `remove` and re-`add` from GitLab.
