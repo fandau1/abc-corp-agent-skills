@@ -43,3 +43,5 @@ Preview first with `--list`. Add `-g` to install user-wide (default is project s
 `abc-corp-coding-core` and `abc-corp-coding-react` ship deep-dive references alongside `SKILL.md` under `skills/<name>/references/`.
 
 The C# API skills live under `skills/abc-corp-coding-csharp-api/` (a category folder with no `SKILL.md` of its own, so all 7 sub-skills are discovered).
+
+_Last updated: 2026-12-17._
